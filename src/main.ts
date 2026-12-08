@@ -6,6 +6,7 @@ import type {IncomingWebhookSendArguments} from '@slack/webhook'
 import {IncomingWebhook} from '@slack/webhook'
 import {getChangesInPush, getChangesInPullRequest} from './changes.js'
 import type {Context} from './context.js'
+import {forEachPullRequest} from './for-each-pull-request.js'
 import type {GitHubClient} from './github-api.js'
 import * as githubApi from './github-api.js'
 import type {Inputs} from './inputs.js'
@@ -135,9 +136,9 @@ async function haltOpenPullRequests(
     state: 'open'
   })
 
-  await pullRequests.forEach(async pullRequest => {
-    await haltPullRequest(client, context, inputs, pullRequest, message)
-  })
+  await forEachPullRequest(pullRequests, pullRequest =>
+    haltPullRequest(client, context, inputs, pullRequest, message)
+  )
 }
 
 async function unhaltOpenPullRequests(
@@ -150,9 +151,9 @@ async function unhaltOpenPullRequests(
     state: 'open'
   })
 
-  await pullRequests.forEach(async pullRequest => {
-    await unhaltPullRequest(client, context, inputs, pullRequest)
-  })
+  await forEachPullRequest(pullRequests, pullRequest =>
+    unhaltPullRequest(client, context, inputs, pullRequest)
+  )
 }
 
 async function haltPullRequest(

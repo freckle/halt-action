@@ -1,12 +1,39 @@
 /* Typed interface for all GitHub API interactions */
 
+import * as core from '@actions/core'
 import * as github from '@actions/github'
 import {RestEndpointMethodTypes} from '@octokit/plugin-rest-endpoint-methods'
+import {throttling} from '@octokit/plugin-throttling'
 
-export type GitHubClient = ReturnType<typeof github.getOctokit>
+export type GitHubClient = ReturnType<typeof getClient>
 
-export function getClient(token: string): GitHubClient {
-  return github.getOctokit(token)
+const MAX_RETRIES = 3
+
+// Spaces out writes and retries after `retry-after` when GitHub rate limits
+// us, which un-halting a repository with many open pull requests can trigger.
+export function getClient(token: string) {
+  const retry =
+    (kind: string) =>
+    (
+      retryAfter: number,
+      options: {method: string; url: string},
+      _: unknown,
+      retryCount: number
+    ) => {
+      core.warning(`${kind} hit for ${options.method} ${options.url}; retry after ${retryAfter}s`)
+      return retryCount < MAX_RETRIES
+    }
+
+  return github.getOctokit(
+    token,
+    {
+      throttle: {
+        onRateLimit: retry('Rate limit'),
+        onSecondaryRateLimit: retry('Secondary rate limit')
+      }
+    },
+    throttling
+  )
 }
 
 type CreateCommitStatusParameters =
