@@ -198,8 +198,8 @@ importers:
         specifier: ^11.0.5
         version: 11.0.5(@octokit/core@7.0.8)
       '@slack/webhook':
-        specifier: ^8.1.1
-        version: 8.1.1
+        specifier: ^8.1.2
+        version: 8.1.2
     devDependencies:
       '@freckle/eslint-config':
         specifier: ^1.3.10
@@ -802,12 +802,12 @@ packages:
     resolution: {integrity: sha512-VGXhmmgsAo9shdQYh4tFDndd+7nsgp0Y5h0UPDaUp8K359pBasI6YdkMqFW3mCOxLQkq09qj7o7cq6f3DuXcJQ==}
     engines: {node: '>= 20', npm: '>=9.6.4'}
 
-  '@slack/types@3.3.1':
-    resolution: {integrity: sha512-F4JJd1SY5Nro1O6O4izMrBv0/IOpr+a8GGewr23tnP8zO1t9mWFLBjpNPv6nxuxhhw4JVRM9CPltBnLkZj7Ucw==}
+  '@slack/types@3.6.0':
+    resolution: {integrity: sha512-6It3maxpJFEwTyAJV8JN1ndz8egTo/p94+GnMvUB6v1g3oA872TUUDzyHg9u277F2819szodSpmXpNHeOYmwsA==}
     engines: {node: '>= 20', npm: '>=9.6.4'}
 
-  '@slack/webhook@8.1.1':
-    resolution: {integrity: sha512-IdwKD62OglCk6bC2AVKxbbD6sx5PUjedIjBVn6QF+wl+Sel/eNcYBthOS16SIBddQpMp9YdmQHRPttxu+WIDvQ==}
+  '@slack/webhook@8.1.2':
+    resolution: {integrity: sha512-1J1SpkGkKnoYrq+ljZ7edhGCbGBR0zYLDtfNxukqMYE+n3TdfGYd1xBelBb70BX4+tS8vJOCMsTloiF/YWk+iw==}
     engines: {node: '>= 20', npm: '>=9.6.4'}
 
   '@standard-schema/spec@1.1.0':
@@ -1995,12 +1995,12 @@ snapshots:
     dependencies:
       '@types/node': 26.6.12
 
-  '@slack/types@3.3.1': {}
+  '@slack/types@3.6.0': {}
 
-  '@slack/webhook@8.1.1':
+  '@slack/webhook@8.1.2':
     dependencies:
       '@slack/logger': 5.0.0
-      '@slack/types': 3.3.1
+      '@slack/types': 3.6.0
       '@types/node': 26.6.12
       '@types/retry': 0.12.5
       p-retry: 4.6.2
